@@ -24,8 +24,8 @@ public class AocController : ControllerBase
             if (facadeType != null)
             {
                 _facades[y] = (IAocFacade)Activator.CreateInstance(facadeType)!;
-                // Load data for Day 1
-                var dataPath = Path.Combine("AOC_{y}", $"{y}Day1.txt");
+                // Load data for Day 1 (data files live in each year project's data/ folder)
+                var dataPath = Path.Combine($"AOC_{y}", "data", $"{y}Day1.txt");
                 if (System.IO.File.Exists(dataPath))
                 {
                     _dataCache[y] = System.IO.File.ReadAllLines(dataPath);

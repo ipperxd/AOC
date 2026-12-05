@@ -1,0 +1,2 @@
+# Advent of Code 2026 - Day 2 input
+# Replace this placeholder with your actual puzzle input from adventofcode.com

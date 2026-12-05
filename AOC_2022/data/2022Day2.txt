@@ -1,0 +1,2 @@
+# Advent of Code 2022 - Day 2 input
+# Replace this placeholder with your actual puzzle input from adventofcode.com

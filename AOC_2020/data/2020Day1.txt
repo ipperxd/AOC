@@ -1,0 +1,2 @@
+# Advent of Code 2020 - Day 1 input
+# Replace this placeholder with your actual puzzle input from adventofcode.com
