@@ -8,7 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AOC\AOC.csproj" />
     <ProjectReference Include="..\AOC.Interface\AOC.Interface.csproj" />
     <ProjectReference Include="..\AOC_2015\AOC_2015.csproj" />
     <ProjectReference Include="..\AOC_2016\AOC_2016.csproj" />

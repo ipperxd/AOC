@@ -30,4 +30,5 @@ FacadeYear2025 facadeYear2025 = new FacadeYear2025();
 //Console.WriteLine(facadeYear2025.Day4Part1(SharedUtilities.LoadData("2025/2025Day4.txt"))); // Result = 1551
 //Console.WriteLine(facadeYear2025.Day4Part2(SharedUtilities.LoadData("2025/2025Day4.txt"))); // Result = 9784
 
-Console.WriteLine(facadeYear2025.Day5Part1(SharedUtilities.LoadData("2025/2025Day5.txt"))); // Result = 518
+// Console application disabled — only the AOC.Api project should be run.
+//Console.WriteLine(facadeYear2025.Day5Part1(SharedUtilities.LoadData("2025/2025Day5.txt"))); // Result = 518
