@@ -19,4 +19,7 @@ public interface IAocFacadeFactory
 
     /// <summary>Returns all years that have a registered facade.</summary>
     IEnumerable<int> GetAvailableYears();
+
+    /// <summary>Returns the day numbers supported by the facade for the given year.</summary>
+    IEnumerable<int> GetSupportedDays(int year);
 }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using AOC.Interface;
 using AOC.Api.Services;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace AOC.Api.Controllers;
 
@@ -62,12 +63,14 @@ public class AocController : ControllerBase
             return NotFound($"No facade registered for year {year}.");
         }
 
-        // Return days 1 and 2 as supported (can be extended per-year in the future)
-        return new DayInfo[]
+        // Return all days supported by the facade for this year.
+        var supportedDays = _facadeFactory.GetSupportedDays(year);
+        return supportedDays.Select(day => new DayInfo
         {
-            new DayInfo { Day = 1, HasPart1 = true, HasPart2 = true },
-            new DayInfo { Day = 2, HasPart1 = true, HasPart2 = true }
-        };
+            Day = day,
+            HasPart1 = true,
+            HasPart2 = true
+        }).ToArray();
     }
 
     // GET: api/aoc/years/{year}/day/{day}/part1

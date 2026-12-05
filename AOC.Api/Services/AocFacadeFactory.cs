@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using AOC.Interface;
 
 namespace AOC.Api.Services;
@@ -25,6 +26,8 @@ namespace AOC.Api.Services;
 public class AocFacadeFactory : IAocFacadeFactory
 {
     private readonly Dictionary<int, IAocFacade> _facades = new();
+    private readonly Dictionary<int, HashSet<int>> _supportedDays = new();
+    private static readonly Regex DayRegex = new(@"^Day(\d+)Part\d+$", RegexOptions.Compiled);
 
     public AocFacadeFactory()
     {
@@ -76,6 +79,17 @@ public class AocFacadeFactory : IAocFacadeFactory
                     // Instantiate the facade and register it by year
                     var facade = (IAocFacade)Activator.CreateInstance(facadeType)!;
                     _facades[year] = facade;
+
+                    // Discover supported days by reflecting on Day{day}Part{part} methods.
+                    var days = facadeType.GetMethods()
+                        .Where(m => m.Name.StartsWith("Day") && m.Name.Length > 3)
+                        .Select(m => DayRegex.Match(m.Name))
+                        .Where(m => m.Success)
+                        .Select(m => int.Parse(m.Groups[1].Value))
+                        .Distinct()
+                        .OrderBy(d => d)
+                        .ToHashSet();
+                    _supportedDays[year] = days;
                 }
             }
         }
@@ -94,5 +108,12 @@ public class AocFacadeFactory : IAocFacadeFactory
     public IEnumerable<int> GetAvailableYears()
     {
         return _facades.Keys.OrderBy(y => y);
+    }
+
+    public IEnumerable<int> GetSupportedDays(int year)
+    {
+        return _supportedDays.TryGetValue(year, out var days)
+            ? days.OrderBy(d => d)
+            : Enumerable.Empty<int>();
     }
 }
