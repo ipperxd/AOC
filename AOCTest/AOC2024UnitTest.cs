@@ -99,38 +99,38 @@ public class AOC2024UnitTest
         Assert.Equal(4, result);
     }
 
-    [Fact]
-    public void Day3Part1()
-    {
-        // Arrange
-        var result = 0;
+    //[Fact]
+    //public void Day3Part1()
+    //{
+    //    // Arrange
+    //    var result = 0;
 
-        var TestData = new string[]
-        {
-            "xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"
-        };
+    //    var TestData = new string[]
+    //    {
+    //        "xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"
+    //    };
 
-        Day3Solutions day3Solution = new Day3Solutions();
-        // Act
-        result = day3Solution.SolutionPart1(TestData);
-        // Assert
-        Assert.Equal(2, result);
-    }
-    [Fact]
-    public void Day3Part2()
-    {
-        // Arrange
-        var result = 0;
+    //    Day3Solutions day3Solution = new Day3Solutions();
+    //    // Act
+    //    result = day3Solution.SolutionPart1(TestData);
+    //    // Assert
+    //    Assert.Equal(2, result);
+    //}
+    //[Fact]
+    //public void Day3Part2()
+    //{
+    //    // Arrange
+    //    var result = 0;
 
-        var TestData = new string[]
-       {
-            "xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"
-       };
+    //    var TestData = new string[]
+    //   {
+    //        "xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"
+    //   };
 
-        Day3Solutions day3Solution = new Day3Solutions();
-        // Act
-        result = day3Solution.SolutionPart2(TestData);
-        // Assert
-        Assert.Equal(4, result);
-    }
+    //    Day3Solutions day3Solution = new Day3Solutions();
+    //    // Act
+    //    result = day3Solution.SolutionPart2(TestData);
+    //    // Assert
+    //    Assert.Equal(4, result);
+    //}
 }

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SwaggerDocName>v1</SwaggerDocName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AOC\AOC.csproj" />
+    <ProjectReference Include="..\AOC.Interface\AOC.Interface.csproj" />
+    <ProjectReference Include="..\AOC_2015\AOC_2015.csproj" />
+    <ProjectReference Include="..\AOC_2016\AOC_2016.csproj" />
+    <ProjectReference Include="..\AOC_2017\AOC_2017.csproj" />
+    <ProjectReference Include="..\AOC_2018\AOC_2018.csproj" />
+    <ProjectReference Include="..\AOC_2019\AOC_2019.csproj" />
+    <ProjectReference Include="..\AOC_2020\AOC_2020.csproj" />
+    <ProjectReference Include="..\AOC_2021\AOC_2021.csproj" />
+    <ProjectReference Include="..\AOC_2022\AOC_2022.csproj" />
+    <ProjectReference Include="..\AOC_2023\AOC_2023.csproj" />
+    <ProjectReference Include="..\AOC_2024\AOC_2024.csproj" />
+    <ProjectReference Include="..\AOC_2025\AOC_2025.csproj" />
+    <ProjectReference Include="..\AOC_2026\AOC_2026.csproj" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+  </ItemGroup>
+
+</Project>
