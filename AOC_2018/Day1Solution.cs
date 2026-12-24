@@ -13,17 +13,14 @@ public class Day1Solution : AOC.Interface.IDaySolution
 
         for (int i = 0; i < data.Length; i++)
         {
-            List<int> nums = new List<int>();
-            for (int j = 0; j < data[i].Length; j++)
+            if (data[i][0] == '+')
             {
-                if (char.IsDigit(data[i][j]))
-                {
-                    nums.Add(int.Parse(data[i][j].ToString()));
-                }
+                result += Int32.Parse(data[i].Substring(1));
             }
-
-            var x = nums.First().ToString() + nums.Last().ToString();
-            result += int.Parse(x);
+            else
+            {
+                result -= Int32.Parse(data[i].Substring(1));
+            }
         }
 
 
@@ -33,67 +30,51 @@ public class Day1Solution : AOC.Interface.IDaySolution
     public int SolutionPart2(string[] data)
     {
         int result = 0;
+        int index = 0;
+        int frequency = 0;
 
-        List<string> words = new List<string> 
-        { "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-           "1","2","3","4","5","6","7","8","9"
-        };
+        bool resultFound = false;
+
+        List<int> results = new List<int>();
 
 
-        string s = "";
-
-        for (int i = 0; i < data.Length; i++)
+        while (!resultFound)
         {
-         List<int> nums = new List<int>();
-            for (int j = 0; j < data[i].Length; j++)
+            for ( index = 0; index < data.Length; index++)
             {
-                s += data[i][j];
-                foreach (var w in words)
+                if (data[index][0] == '+')
                 {
-                    if (s.Contains(w))
-                    {
-                        nums.Add(ToNumber(w)); 
-                        s = "";
-
-                        if(!char.IsDigit(data[i][j]))
-                        {
-                            s += data[i][j];
-                        }
-
-                    }
+                    frequency += Int32.Parse(data[index].Substring(1));
                 }
+                else
+                {
+                    frequency -= Int32.Parse(data[index].Substring(1));
+                }
+
+                if (results.Contains(frequency))
+                {
+                    resultFound = true;
+                    break;
+                }
+                else
+                    results.Add(frequency);
+                
             }
 
-
-            var x = nums.First().ToString() + nums.Last().ToString();
-            result += int.Parse(x);
+            if (index == data.Length)
+            {
+                index = 0;
+            }
         }
 
+
+        
+
+        result = frequency;
 
         return result;
     }
 
 
-    public static int ToNumber(string s) => s switch
-    {
-        "one" => 1,
-        "1" => 1,
-        "two" => 2,
-        "2" => 2,
-        "three" => 3,
-        "3" => 3,
-        "four" => 4,
-        "4" => 4,
-        "five" => 5,
-        "5" => 5,
-        "six" => 6,
-        "6" => 6,
-        "seven" => 7,
-        "7" => 7,
-        "eight" => 8,
-        "8" => 8,
-        "nine" => 9
-        ,"9" => 9
-    };
 
 }
