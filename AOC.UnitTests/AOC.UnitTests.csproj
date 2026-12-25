@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AOC.Api\AOC.Api.csproj" />
+    <ProjectReference Include="..\AOC.Interface\AOC.Interface.csproj" />
     <ProjectReference Include="..\AOC_2015\AOC_2015.csproj" />
     <ProjectReference Include="..\AOC_2016\AOC_2016.csproj" />
     <ProjectReference Include="..\AOC_2017\AOC_2017.csproj" />
@@ -27,6 +27,7 @@
     <ProjectReference Include="..\AOC_2023\AOC_2023.csproj" />
     <ProjectReference Include="..\AOC_2024\AOC_2024.csproj" />
     <ProjectReference Include="..\AOC_2025\AOC_2025.csproj" />
+    <ProjectReference Include="..\AOC_2026\AOC_2026.csproj" />
   </ItemGroup>
 
   <ItemGroup>

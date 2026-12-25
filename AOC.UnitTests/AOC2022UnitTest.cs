@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace AOC2021UnitTest;
+namespace AOC.UnitTests;
 
-public class AOC2021UnitTest
+public class AOC2022UnitTest
 {
     [Fact]
     public void ProjectReferenceLoads() => Assert.True(true);

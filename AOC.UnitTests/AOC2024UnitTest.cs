@@ -1,6 +1,6 @@
-﻿using AOC_2024;
+using AOC_2024;
 
-namespace AOCTest;
+namespace AOC.UnitTests;
 public class AOC2024UnitTest
 {
     [Fact]

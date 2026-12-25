@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace AOC2020UnitTest;
+namespace AOC.UnitTests;
 
-public class AOC2020UnitTest
+public class AocSmokeTest
 {
     [Fact]
     public void ProjectReferenceLoads() => Assert.True(true);

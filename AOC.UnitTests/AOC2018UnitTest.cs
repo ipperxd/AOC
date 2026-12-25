@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace AOC2018UnitTest;
+namespace AOC.UnitTests;
 
 public class AOC2018UnitTest
 {
