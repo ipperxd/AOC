@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using AOC.Interface;
 using AOC.Api.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -63,14 +64,44 @@ public class AocController : ControllerBase
             return NotFound($"No facade registered for year {year}.");
         }
 
-        // Return all days supported by the facade for this year.
-        var supportedDays = _facadeFactory.GetSupportedDays(year);
-        return supportedDays.Select(day => new DayInfo
+        var facade = _facadeFactory.GetFacade(year)!;
+
+        // Probe actual part availability by invoking SolvePart with empty input.
+        // Parts that throw NotImplementedException are treated as unavailable;
+        // other exceptions (e.g. parsing errors on empty input) are assumed to
+        // work with real puzzle data and are left marked as available.
+        var totalDays = facade.TotalDays;
+        return Enumerable.Range(1, totalDays).Select(day =>
         {
-            Day = day,
-            HasPart1 = true,
-            HasPart2 = true
+            var part1Available = IsPartAvailable(facade, day, 1);
+            var part2Available = IsPartAvailable(facade, day, 2);
+            return new DayInfo
+            {
+                Day = day,
+                IsImplemented = part1Available || part2Available,
+                HasPart1 = part1Available,
+                HasPart2 = part2Available
+            };
         }).ToArray();
+    }
+
+    private static bool IsPartAvailable(IAocFacade facade, int day, int part)
+    {
+        try
+        {
+            facade.SolvePart(day, part, Array.Empty<string>());
+            return true;
+        }
+        catch (NotImplementedException)
+        {
+            return false;
+        }
+        catch
+        {
+            // Other exceptions on empty input (e.g. parsing errors) don't mean
+            // "not implemented" - the part may just need real puzzle data.
+            return true;
+        }
     }
 
     // GET: api/aoc/years/{year}/day/{day}/part1
@@ -126,6 +157,7 @@ public class YearInfo
 public class DayInfo
 {
     public int Day { get; set; }
+    public bool IsImplemented { get; set; }
     public bool HasPart1 { get; set; }
     public bool HasPart2 { get; set; }
 }

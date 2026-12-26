@@ -20,6 +20,12 @@ public interface IAocFacade
     /// <returns>The solution result.</returns>
     object SolvePart(int day, int part, string[] data);
 
+    /// <summary>Total number of days in the calendar for this year (e.g. 25 or 12).</summary>
+    int TotalDays { get; }
+
+    /// <summary>Day numbers that have real solutions implemented (the rest are stubs).</summary>
+    IEnumerable<int> GetImplementedDays();
+
     // Convenience methods for Day 1 and Day 2 (kept for backward compatibility
     // with existing facade implementations that define them directly).
     int Day1Part1(string[] data);

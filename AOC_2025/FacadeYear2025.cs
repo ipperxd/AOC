@@ -19,6 +19,17 @@ public class FacadeYear2025 : IAocFacade
     private readonly Day3Solution _day3Solution = new();
     private readonly Day4Solution _day4Solution = new();
     private readonly Day5Solution _day5Solution = new();
+    private readonly Day6Solution _day6Solution = new();
+    private readonly Day7Solution _day7Solution = new();
+    private readonly Day8Solution _day8Solution = new();
+    private readonly Day9Solution _day9Solution = new();
+    private readonly Day10Solution _day10Solution = new();
+    private readonly Day11Solution _day11Solution = new();
+    private readonly Day12Solution _day12Solution = new();
+
+    public int TotalDays => 12;
+
+    public IEnumerable<int> GetImplementedDays() => new[] { 1, 2, 3, 4, 5 };
 
     public int Day1Part1(string[] data) => _day1Solution.SolutionPart1(data);
     public int Day1Part2(string[] data) => _day1Solution.SolutionPart2(data);
@@ -30,6 +41,20 @@ public class FacadeYear2025 : IAocFacade
     public int Day4Part2(string[] data) => _day4Solution.SolutionPart2(data);
     public long Day5Part1(string[] data) => _day5Solution.SolutionPart1(data);
     public int Day5Part2(string[] data) => _day5Solution.SolutionPart2(data);
+    public int Day6Part1(string[] data) => _day6Solution.SolutionPart1(data);
+    public int Day6Part2(string[] data) => _day6Solution.SolutionPart2(data);
+    public int Day7Part1(string[] data) => _day7Solution.SolutionPart1(data);
+    public int Day7Part2(string[] data) => _day7Solution.SolutionPart2(data);
+    public int Day8Part1(string[] data) => _day8Solution.SolutionPart1(data);
+    public int Day8Part2(string[] data) => _day8Solution.SolutionPart2(data);
+    public int Day9Part1(string[] data) => _day9Solution.SolutionPart1(data);
+    public int Day9Part2(string[] data) => _day9Solution.SolutionPart2(data);
+    public int Day10Part1(string[] data) => _day10Solution.SolutionPart1(data);
+    public int Day10Part2(string[] data) => _day10Solution.SolutionPart2(data);
+    public int Day11Part1(string[] data) => _day11Solution.SolutionPart1(data);
+    public int Day11Part2(string[] data) => _day11Solution.SolutionPart2(data);
+    public int Day12Part1(string[] data) => _day12Solution.SolutionPart1(data);
+    public int Day12Part2(string[] data) => _day12Solution.SolutionPart2(data);
 
     /// <summary>
     /// Strategy Pattern entry point - dispatches to the correct day/part method.
@@ -47,6 +72,20 @@ public class FacadeYear2025 : IAocFacade
         (4, 2) => Day4Part2(data),
         (5, 1) => Day5Part1(data),
         (5, 2) => Day5Part2(data),
+        (6, 1) => Day6Part1(data),
+        (6, 2) => Day6Part2(data),
+        (7, 1) => Day7Part1(data),
+        (7, 2) => Day7Part2(data),
+        (8, 1) => Day8Part1(data),
+        (8, 2) => Day8Part2(data),
+        (9, 1) => Day9Part1(data),
+        (9, 2) => Day9Part2(data),
+        (10, 1) => Day10Part1(data),
+        (10, 2) => Day10Part2(data),
+        (11, 1) => Day11Part1(data),
+        (11, 2) => Day11Part2(data),
+        (12, 1) => Day12Part1(data),
+        (12, 2) => Day12Part2(data),
         _ => throw new NotSupportedException($"Day {day} Part {part} is not implemented for year 2025.")
     };
 }

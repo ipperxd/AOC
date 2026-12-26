@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOC &bull; Advent Calendar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2>Years</h2>
+            <ul id="year-list"></ul>
+        </aside>
+        <main class="main">
+            <header class="toolbar">
+                <h1 id="year-title">Select a year</h1>
+            </header>
+            <section class="calendar">
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="day-detail" class="day-detail">
+        <div class="detail-card">
+            <button class="close" id="close-detail">&times;</button>
+            <h2>Day <span id="detail-day"></span></h2>
+            <div id="detail-part1" class="part"></div>
+            <div id="detail-part2" class="part"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
